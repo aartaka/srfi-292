@@ -172,6 +172,7 @@ display "Hello!" ;; a line with a procedure application
 let final-key string-trim key char-whitespace? ;; a let-binding line
 let (quot rem) truncate/ 1 2 ;; let-binding multiple values
 string-copy str : + 1 idx ;; A line with inline colon
+if (null? found-pairs) #f : cadar found-pairs ;; Inlined “block”
 x y z ;; Unindented line
     x y z ;; Indented line, equivalent to above
 </pre>
