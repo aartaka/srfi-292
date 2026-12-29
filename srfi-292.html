@@ -213,10 +213,12 @@ begin:
   set! a +
   a 1 2 3
 end
+
 + 1:
   2
   3
 end
+
 if string-suffix? str ":" then
   'must-be-a-block
 but if string-suffix? str "end" then
@@ -224,6 +226,7 @@ but if string-suffix? str "end" then
 but then
   'probably-just-a-line
 end
+
 let displayln lambda [x]:
   display x
   (newline)
