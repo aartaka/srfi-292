@@ -120,10 +120,10 @@ SPDX-License-Identifier: MIT
 </p>
 
 <pre>
-define (factorial n):
-  if zero? n:
+define (factorial n) :
+  if zero? n :
    1
-  but:
+  but :
    let n-1 - n 1
    * n : factorial n-1 !
 </pre>
@@ -228,11 +228,12 @@ let displayln lambda [x]:
   display x
   (newline)
 end
-define (slurp-forms str):
- guard [err [(read-error? err) #f]]:
-  call-with-port (open-input-string str):
-   lambda [p]:
-    do [form (read p) (read p)] [acc '() (cons form acc)]:
+
+define (slurp-forms str) :
+ guard [err [(read-error? err) #f]] :
+  call-with-port (open-input-string str) :
+   lambda [p] :
+    do [form (read p) (read p)] [acc '() (cons form acc)] :
      until eof-object? form finally reverse! acc !
 </pre>
 
@@ -303,19 +304,19 @@ but then
  cons form : slurp p
 end
 
-if string-contains type "?":
+if string-contains type "?" :
  #f
-but if suffix? "double" type:
+but if suffix? "double" type :
  'real?
-but if or (suffix? "int256" type) (suffix? "int" type) (suffix? "long" type):
+but if or (suffix? "int256" type) (suffix? "int" type) (suffix? "long" type) :
  'integer?
-but if suffix? "string" type:
+but if suffix? "string" type :
  'string?
-but if or (suffix? "Bool" type) (suffix? "true" type):
+but if or (suffix? "Bool" type) (suffix? "true" type) :
  'boolean?
-but if string-contains type "Vector":
+but if string-contains type "Vector" :
  'vector?
-but:
+but :
  #f
 end
 </pre>
@@ -358,7 +359,7 @@ end
 </p>
 
 <pre>
-do [form (read p) (read p)] [acc '() (cons form acc)]:
+do [form (read p) (read p)] [acc '() (cons form acc)] :
    until eof-object? form finally reverse! acc !
 do [methods (cdr (assoc 'methods json))] [idx 0 (+ 1 idx)] then
    until >= idx (vector-length methods) finally #f
@@ -370,7 +371,8 @@ end
 <h2 id="spec--operators">Operators</h2>
 
 <p>
-  There are several operators in Lame that mostly serve to role of abbreviating parentheses and otherwise verbose syntax:
+  There are several operators in Lame that mostly serve to role of abbreviating parentheses and otherwise verbose syntax.
+  All of these must have whitespace before / around them for non-ambiguous parsing.
 </p>
 
 <dl>
@@ -412,7 +414,7 @@ display (if (zero? num)
 </p>
 
 <pre>
-define (print-end-colon-cons):
+define (print-end-colon-cons) :
  display : quote : \end . \:
 end
 </pre>
